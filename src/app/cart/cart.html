@@ -1,0 +1,94 @@
+<div class="cart-page">
+  <div class="cart-container">
+    <div class="cart-main">
+      <div class="cart-header">
+        <h1>Your Shopping Cart</h1>
+      </div>
+
+       @if (cartItemsWithDetails().length > 0) { 
+        <div class="cart-items-list">
+          @for (item of cartItemsWithDetails(); track item.productId) {
+            <div class="cart-item">
+              <div class="item-image" [routerLink]="['/details', item.productId]">
+                <img [src]="item.productDetails.thumbnail" [alt]="item.productDetails.title">
+              </div>
+              
+              <div class="item-details">
+                <div class="item-info">
+                  <span class="brand">{{ item.productDetails.brand }}</span>
+                  <h3 class="title" [routerLink]="['/details', item.productId]">{{ item.productDetails.title }}</h3>
+                  <div class="price">
+                    <span class="current-price" style="color: green">${{ item.productDetails.price.current }}</span>
+                  </div>
+                  <div class="quantity-wrapper">
+                    <span class="qty-label">Quantity</span>
+                    <div class="quantity-controls">
+                      <button (click)="quantityChange(item.productId, item.quantity - 1)" [disabled]="item.quantity <= 1" class="qty-btn" aria-label="Decrease quantity">
+                        <i class="fa-solid fa-minus"></i>
+                      </button>
+                      <span class="qty-value">{{ item.quantity }}</span>
+                      <button (click)="quantityChange(item.productId, item.quantity + 1)" class="qty-btn" aria-label="Increase quantity">
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="item-controls">
+                  
+
+                  <button class="remove-btn" title="Remove item">
+                    <i class="fa-regular fa-trash-can" (click)="remcrd(item.productId)"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <h2>Your cart is empty</h2>
+          <p>Looks like you haven't added anything to your cart yet.</p>
+          <button routerLink="/Everything" class="shop-btn">Start Shopping</button>
+        </div>
+      }
+    </div>
+
+    @if (cartItemsWithDetails().length > 0 && cartData()) {
+      <aside class="cart-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-details">
+          <div class="summary-row">
+            <span>Subtotal ({{ cartData()!.total.quantity }} items)</span>
+            <span>${{ cartData()!.total.price.current }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Delievery</span>
+            <span>42,5267 $</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span>${{ cartData()!.total.price.current }}</span>
+          </div>
+        </div>
+        
+        <button (click)="checkout()" class="checkout-btn">
+          <span>Buy</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        
+        <div class="payment-methods">
+          <p>We accept:</p>
+          <div class="methods-icons">
+            <i class="fa-brands fa-cc-visa"></i>
+            <i class="fa-brands fa-cc-mastercard"></i>
+            <i class="fa-brands fa-cc-apple-pay"></i>
+            <i class="fa-brands fa-cc-paypal"></i>
+          </div>
+        </div>
+      </aside>
+    }
+  </div>
+</div>

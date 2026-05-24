@@ -1,0 +1,145 @@
+<div class="page-container">
+  <section class="hero-section">
+    <div class="hero-main">
+      <div class="hero-content">
+        <h2>
+          Incredible speed <br />
+          and battery life?
+        </h2>
+      </div>
+      <img src="/pics/hk-en-feature-galaxy-book3-360-15-6-inch-np750-535436063.avif" alt="Tablet" />
+    </div>
+    <div class="hero-side">
+      <div class="hero-side-top">
+        <div class="side-content">
+          <span class="sub-title">APPLE iPhone 12 mini</span>
+          <h3>
+            Any case. Any band. <br />
+            Any style you want.
+          </h3>
+          <p class="price">from $399</p>
+        </div>
+        <img src="/pics/image-removebg-preview.png" alt="Apple Watch" />
+      </div>
+      <div class="hero-side-bottom sale-banner">
+        <h2>Sale</h2>
+      </div>
+    </div>
+  </section>
+  <section class="section electronics-section">
+    <h2 class="section-title">Electronics</h2>
+    <div class="category-grid">
+      <div class="category-card" routerLink="/Phones">
+        <div class="card-image">
+          <img [src]="categories[0].image" [alt]="categories[0].name" />
+        </div>
+        <h4>{{ categories[0].name }}</h4>
+      </div>
+
+      <div class="category-card" routerLink="/Pcs">
+        <div class="card-image">
+          <img [src]="categories[1].image" [alt]="categories[1].name" />
+        </div>
+        <h4 routerLink="pcs">{{ categories[1].name }}</h4>
+      </div>
+    </div>
+  </section>
+  <section class="section new-arrivals">
+    <div class="section-header">
+      <h2 class="section-title">New arrivals</h2>
+      <a routerLink="/Everything" class="view-all">Show all</a>
+    </div>
+    <div class="carousel-wrapper">
+      <button class="carousel-btn prev" (click)="scrollCarousel(-1)">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div class="product-grid" #carousel>
+        @if (prods$ | async; as resolvedProds) {
+          @for (product of resolvedProds; track product._id) {
+            <div class="product-card" [routerLink]="['/details', product._id]">
+              <div class="product-image">
+                <img [src]="product.thumbnail" [alt]="product.title" />
+                @if (product.price.discountPercentage > 0) {
+                  <div class="discount-badge">-{{ product.price.discountPercentage }}%</div>
+                }
+              </div>
+              <div class="product-info">
+                <span class="brand">{{ product.brand }}</span>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 0 10px;
+                  "
+                >
+                  <h4
+                    class="name"
+                    style="
+                      font-size: 14px;
+                      text-align: left;
+                      flex: 1;
+                      white-space: nowrap;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                    "
+                  >
+                    {{ product.title }}
+                  </h4>
+                  <div style="display: flex; align-items: center; gap: 5px; color: #ffc107">
+                    <span>{{ product.rating }}</span>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <p class="current-price" style="font-weight: 700; color: #0000a5">
+                    {{ product.price.current }}$
+                  </p>
+                </div>
+              </div>
+            </div>
+          }
+        } @else {
+          <p>Loading products...</p>
+        }
+      </div>
+
+      <button class="carousel-btn next" (click)="scrollCarousel(1)">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+  <section class="section promo-grid">
+    <div class="promo-left">
+      <div class="promo-item watch-side">
+        <div class="promo-content">
+          <span class="label">APPLE iPhone 12 mini</span>
+          <h3>
+            Any case. Any band. <br />
+            Any style you want.
+          </h3>
+        </div>
+        <img src="/pics/image-removebg-preview.png" alt="Apple Watch" />
+      </div>
+    </div>
+    <div class="promo-right-main">
+      <div class="promo-content">
+        <span class="label">NEW RELEASES</span>
+        <h3>
+          The Samsung Z <br />
+          FOLD 5
+        </h3>
+      </div>
+      <img style="height: 1000px" src="/pics/image.jpg" alt="Samsung Z FOLD 5" />
+    </div>
+  </section>
+  <section class="bottom-hero">
+    <div class="bottom-hero-content">
+      <h2>Galaxy Z FOLD 5</h2>
+      <p>Galaxy AI is here</p>
+      <button class="shop-now" [routerLink]="['/details', '6527dd52972fbc6f97094d6e']">
+        SHOP NOW *
+      </button>
+    </div>
+  </section>
+</div>

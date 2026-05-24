@@ -1,0 +1,138 @@
+@if (product()) {
+<div class="details-container">
+    <div class="details-row">
+        <div class="details-col-img">
+            <div class="main-img-container shadow-sm rounded overflow-hidden mb-3">
+                <img [src]="selectedImage()" class="img-fluid main-product-img" alt="Product Image">
+            </div>
+            <div class="thumbnails d-flex gap-2 flex-wrap">
+                @for (img of product()?.images; track $index) {
+                    <img 
+                        [src]="img" 
+                        class="thumb-img rounded border" 
+                        [class.active-thumb]="selectedImage() === img"
+                        (click)="changeImage(img)"
+                    >
+                }
+            </div>
+        </div>
+        <div class="details-col-info">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a routerLink="/Main">Home</a></li>
+                    <li class="breadcrumb-item active">{{ product()?.title}}</li>
+                </ol>
+            </nav>
+
+            <h1 class="product-title">{{ product()?.title }}</h1>
+            <p class="product-brand">{{ product()?.brand }}</p>
+
+            <div class="product-meta">
+                <span class="badge badge-warning"> Rate: {{ product()?.rating }}</span>
+                <span class="stock-info">{{ product()?.stock }} in stock</span>
+            </div>
+
+            <div class="price-section">
+                @if (product()?.price?.discountPercentage && product()!.price.discountPercentage > 0) {
+                    <div class="price-discount-row">
+                        <h2 class="current-price discount">
+                            {{ product()?.price?.current }}$
+                        </h2>
+                        <span class="old-price">
+                            {{ product()?.price?.beforeDiscount }}$
+                        </span>
+                        <span class="badge badge-danger">
+                            -{{ product()?.price?.discountPercentage }}%
+                        </span>
+                    </div>
+                } @else {
+                    <h2 class="current-price">{{ product()?.price?.current }}$</h2>
+                }
+            </div>
+
+            <div class="description-section">
+                <h5 class="section-title">Description</h5>
+                <p class="description-text">{{ product()?.description }}</p>
+            </div>
+
+            <div class="additional-info">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <p><strong>Warranty:</strong> {{ product()?.warranty }} months</p>
+                    </div>
+                    <div class="info-item">
+                        <p><strong>Category:</strong> {{ product()?.category?.name }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rating-section">
+                <h5 class="section-title">Rate this Product</h5>
+                <div class="star-rating-input">
+                    @for (star of [1,2,3,4,5]; track star) {
+                        <span 
+                            class="star-icon" 
+                            [class.filled]="star <= userRating()"
+                            (click)="setRating(star)"
+                            (mouseenter)="setHoverRating(star)"
+                            (mouseleave)="setHoverRating(0)"
+                        >
+                            <i class="fa-star fa-solid fa-regular"></i>
+                        </span>
+                    }
+                    @if (userRating() > 0) {
+                        <span class="rating-text">{{ userRating() }} out of 5</span>
+                    } @else {
+                        <span class="rating-text-placeholder">Click to rate</span>
+                    }
+                </div>
+                <button class="btn-submit-rating" [disabled]="userRating() === 0" (click)="submitRating()">
+                    Submit Rating
+                </button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" (click)="handleAddToCart()">Add to Cart</button>
+                <button class="btn btn-outline" routerLink="/Main" >Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="reviews-section">
+        <h3 class="reviews-title">Customer Reviews ({{ product()?.ratings?.length || 0 }})</h3>
+        
+        @if (product()?.ratings && product()!.ratings!.length > 0) {
+            <div class="reviews-list">
+                @for (rating of product()?.ratings; track rating.userId) {
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="user-info">
+                                <span class="user-id">User Demetre Qoiava</span>
+                            </div>
+                            <div class="review-date">{{ rating.createdAt | date:'mediumDate' }}</div>
+                        </div>
+                        <div class="review-body">
+                            <div class="star-rating">
+                                @for (star of [1,2,3,4,5]; track star) {
+                                    <i class="fa-star" [class.fa-solid]="star <= rating.value" [class.fa-regular]="star > rating.value"></i>
+                                }
+                                <span class="rating-value">{{ rating.value }}</span>
+                            </div>
+                            <p class="review-text">Demetre qoiava rated this product {{ rating.value }} out of 5 stars.</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        } @else {
+            <div class="no-reviews">
+                <p>No reviews yet for this product.</p>
+            </div>
+        }
+    </div>
+</div>
+} @else {
+    <div class="loading-container">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+}

@@ -1,0 +1,124 @@
+<div class="phones-container">
+  <h1 class="page-title">Phones</h1>
+
+  <div class="controls-bar">
+    <div class="right-controls">
+      <div class="filter-trigger">
+        <i
+          class="fa-solid fa-table-cells-large"
+          (click)="toggleFilterMenu()"
+          [class.active]="isFilterMenuOpen"
+        ></i>
+        @if (isFilterMenuOpen) {
+          <div class="filter-dropdown">
+            <div class="dropdown-header">
+              <span>Filters</span>
+              <button class="close-btn" (click)="toggleFilterMenu()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="filter-section">
+              <h4>Price Range</h4>
+              <div class="price-inputs">
+                <input type="number" placeholder="From" [(ngModel)]="minPrice" />
+                <input type="number" placeholder="To" [(ngModel)]="maxPrice" />
+              </div>
+              <button class="apply-btn price-apply" (click)="applyPriceFilter()">Apply</button>
+            </div>
+            <div class="filter-section">
+              <button class="brands-toggle-btn" (click)="toggleBrandsList()">
+                By Brands
+                <i
+                  class="fa-solid"
+                  [class.fa-chevron-down]="!isBrandsListOpen"
+                  [class.fa-chevron-up]="isBrandsListOpen"
+                ></i>
+              </button>
+              @if (isBrandsListOpen) {
+                <div class="brands-list">
+                  @for (brand of brands; track brand) {
+                    <div
+                      class="brand-option"
+                      [class.selected]="brand === selectedBrand"
+                      (click)="selectBrand(brand)"
+                    >
+                      {{ brand }}
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+            <div class="actions">
+              <button class="reset-btn" (click)="resetFilters()">Reset All</button>
+            </div>
+          </div>
+        }
+      </div>
+      <div class="sort-trigger">
+        <i class="fa-solid fa-list" (click)="toggleSortMenu()" [class.active]="isSortMenuOpen"></i>
+        @if (isSortMenuOpen) {
+          <div class="sort-dropdown">
+            <div class="dropdown-header">
+              <span>Sort By</span>
+              <button class="close-btn" (click)="toggleSortMenu()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="sort-option" (click)="sortProducts('price-asc')">Price: Low to High</div>
+            <div class="sort-option" (click)="sortProducts('price-desc')">Price: High to Low</div>
+            <div class="sort-option" (click)="sortProducts('rating-desc')">Rating: High to Low</div>
+          </div>
+        }
+      </div>
+    </div>
+    <div class="select-decor">
+      <label for="page-size">Items per page</label>
+      <div class="select-wrapper">
+        <select id="page-size" name="archevani" [(ngModel)]="size" (change)="loadProducts()">
+          <option value="4">4</option>
+          <option value="6">6</option>
+          <option value="8">8</option>
+          <option value="10">10</option>
+          <option value="12">12</option>
+          <option value="16">16</option>
+        </select>
+        <span class="select-icon"><i class="fa-solid fa-chevron-down"></i></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="products-grid">
+    @for (product of products(); track $index) {
+      <div class="product-card" [routerLink]="['/details', product._id]">
+        <div class="product-image">
+          <img [src]="product.thumbnail" [alt]="product.title" />
+          @if (product.price.discountPercentage > 0) {
+            <div class="discount-badge">-{{ product.price.discountPercentage }}%</div>
+          }
+        </div>
+        <div class="product-info">
+          <span class="brand">{{ product.brand }}</span>
+          <div class="info-row">
+            <h4 class="name">{{ product.title }}</h4>
+            <div class="rating">
+              <span>{{ product.rating }}</span>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="current-price">{{ product.price.current }}$</p>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="no-products">
+        <i class="fa-solid fa-search"></i>
+        <p>No products found matching your filters.</p>
+        <button (click)="resetFilters()">Clear All Filters</button>
+      </div>
+    }
+  </div>
+
+  <div class="pagination">
+    @for (page of loop(); track page) {
+      <button (click)="changePage(page)" [class.active]="page === Page()">
+        {{ page }}
+      </button>
+    }
+  </div>
+</div>
+

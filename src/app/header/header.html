@@ -1,0 +1,222 @@
+<div class="header-container">
+  <header class="main-header">
+    <div class="header-left">
+      <button class="menu-btn" (click)="toggleMenu()" aria-label="Toggle menu">
+        <i class="fa-solid" [class.fa-bars]="!isMenuOpen()" [class.fa-xmark]="isMenuOpen()"></i>
+      </button>
+      <nav class="nav-links">
+        <a routerLink="Main">Home Page</a>
+        <a routerLink="Phones" routerLinkActive="active">Phones</a>
+        <a routerLink="Pcs">Computers</a>
+        <a routerLink="Everything">Catalog</a>
+      </nav>
+    </div>
+
+    <div class="header-logo" [class.hidden]="isSearchVisible()">
+      <h1 routerLink="Main" style="cursor: pointer">Markt<span>™</span></h1>
+    </div>
+    <div class="search-container" [class.active]="isSearchVisible()">
+      @if (isSearchVisible()) {
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            placeholder="Search products..."
+            name = "searchi"
+            [(ngModel)]="searchQuery"
+            (keyup.enter)="onSearch()"
+          />
+          <button class="close-search" (click)="toggleSearch()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="header-right">
+      @if (!isSearchVisible()) {
+        <button class="icon-btn search-trigger" (click)="toggleSearch()">
+          <i class="fa-solid fa-magnifying-glass"></i> <span class="search-text">Search</span>
+        </button>
+      }
+      <button class="icon-btn" routerLink="cart"><i class="fa-solid fa-shopping-bag"></i></button>
+      @if(!isLogged()){
+        <button class="icon-btn" (click)="openAuthModal()"><i class="fa-regular fa-user"></i></button>
+      }
+      @if(isLogged()){
+        <div class="user-profile-container">
+          <div class="user-profile-trigger" (click)="toggleProfileMenu()">
+            <div class="user-avatar">
+              <img [src]="user().avatar || 'https://www.w3schools.com/howto/img_avatar.png'" [alt]="user().firstName">
+            </div>
+            <div class="user-info-brief">
+              <span class="user-name">{{ user().firstName }} {{ user().lastName }}</span>
+              <i class="fa-solid fa-chevron-down dropdown-icon" [class.rotated]="isProfileMenuOpen()"></i>
+            </div>
+          </div>
+
+          @if (isProfileMenuOpen()) {
+            <div class="profile-dropdown">
+              <div class="dropdown-header">
+                <p class="welcome-msg">Welcome,</p>
+                <p class="full-name">{{ user().firstName }} {{ user().lastName }}</p>
+                <p class="user-email">{{ user().email }}</p>
+              </div>
+              <div class="dropdown-divider"></div>
+              <ul class="dropdown-menu-list">
+                <li class="menu-item" routerLink="settings" (click)="toggleProfileMenu()">
+                  <i class="fa-solid fa-gear"></i>
+                  <span>Settings</span>
+                </li>
+                <li class="menu-item logout-item" (click)="logout()">
+                  <i class="fa-solid fa-right-from-bracket"></i>
+                  <span>Logout</span>
+                </li>
+              </ul>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </header>
+
+  @if (isAuthModalOpen()) {
+    <div class="auth-overlay" (click)="closeAuthModal()">
+      <div class="auth-modal" (click)="$event.stopPropagation()">
+        <button class="modal-close" (click)="closeAuthModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        @if (authMode() === 'login') {
+          <div class="auth-content">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Log in to your account</p>
+            
+            <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()" class="auth-form">
+              <div class="form-group">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" formControlName="email" placeholder="Enter your email" [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+                @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+                  <span class="error-msg">Please enter a valid email</span>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" formControlName="password" placeholder="Enter your password" [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+                  <span class="error-msg">Password must be at least 6 characters</span>
+                }
+              </div>
+
+              <button type="submit" class="auth-submit-btn">Sign In</button>
+            </form>
+
+            <div class="auth-footer">
+              <p>Don't have an account? <span class="auth-switch-link" (click)="setAuthMode('signup')">Sign up</span></p>
+              <p>Forgot your password? <span class="auth-switch-link reset-trigger" (click)="setAuthMode('reset')">Reset Account</span></p>
+            </div>
+          </div>
+        } @else if (authMode() === 'signup') {
+          <div class="auth-content">
+            <h2>Create Account</h2>
+            <p class="auth-subtitle">Join Markt today</p>
+            
+            <form [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()" class="auth-form scrollable-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name</label>
+                  <input type="text" id="firstName" formControlName="firstName" placeholder="First Name" [class.error]="signupForm.get('firstName')?.invalid && signupForm.get('firstName')?.touched">
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name</label>
+                  <input type="text" id="lastName" formControlName="lastName" placeholder="Last Name" [class.error]="signupForm.get('lastName')?.invalid && signupForm.get('lastName')?.touched">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="signup-email">Email</label>
+                  <input type="email" id="signup-email" formControlName="email" placeholder="Email" [class.error]="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+                </div>
+                <div class="form-group">
+                  <label for="age">Age</label>
+                  <input type="number" id="age" formControlName="age" placeholder="Age" [class.error]="signupForm.get('age')?.invalid && signupForm.get('age')?.touched">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" formControlName="password" placeholder="Password" [class.error]="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="phone">Phone</label>
+                  <input type="text" id="phone" formControlName="phone" placeholder="Phone" [class.error]="signupForm.get('phone')?.invalid && signupForm.get('phone')?.touched">
+                </div>
+                <div class="form-group">
+                  <label for="gender">Gender</label>
+                  <select id="gender" formControlName="gender" class="form-select">
+                    <option value="MALE">Male</option>
+                    <option value="FEMALE">Female</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="address">Address</label>
+                <input type="text" id="address" formControlName="address" placeholder="Full Address" [class.error]="signupForm.get('address')?.invalid && signupForm.get('address')?.touched">
+              </div>
+              <div class="form-group">
+                <label for="avatar">Avatar</label>
+                <input type="text" id="avatar" formControlName="avatar" placeholder="Avatar URL" [class.error]="signupForm.get('avatar')?.invalid && signupForm.get('avatar')?.touched">
+              </div>
+              <div class="form-group">
+                <label for="zipcode">Zipcode</label>
+                <input type="text" id="zipcode" formControlName="zipcode" placeholder="Zipcode" [class.error]="signupForm.get('zipcode')?.invalid && signupForm.get('zipcode')?.touched">
+              </div>
+
+              <button type="submit" class="auth-submit-btn">Create Account</button>
+            </form>
+
+            <div class="auth-footer">
+              Already have an account? <span class="auth-switch-link" (click)="setAuthMode('login')">Sign in</span>
+            </div>
+          </div>
+        } @else if (authMode() === 'reset') {
+          <div class="auth-content">
+            <h2>Reset Account</h2>
+            <p class="auth-subtitle">Enter your email to receive reset instructions</p>
+            
+            <form [formGroup]="resetForm" (ngSubmit)="onResetSubmit()" class="auth-form">
+              <div class="form-group">
+                <label for="reset-email">Email Address</label>
+                <input type="email" id="reset-email" formControlName="email" placeholder="example@mail.com" [class.error]="resetForm.get('email')?.invalid && resetForm.get('email')?.touched">
+                @if (resetForm.get('email')?.invalid && resetForm.get('email')?.touched) {
+                  <span class="error-msg">Please enter a valid email address</span>
+                }
+              </div>
+
+              <button type="submit" class="auth-submit-btn">Submit Request</button>
+            </form>
+
+            <div class="auth-footer">
+              <span class="auth-switch-link" (click)="setAuthMode('login')">Back to Login</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="mobile-menu" [class.open]="isMenuOpen()">
+    <nav class="mobile-nav">
+      <a href="#" (click)="toggleMenu()">New</a>
+      <a href="#" (click)="toggleMenu()">Electronics</a>
+      <a href="#" (click)="toggleMenu()">Appliances</a>
+      <a href="#" (click)="toggleMenu()">Accessories</a>
+      <a href="#" (click)="toggleMenu()">Sale*</a>
+    </nav>
+  </div>
+</div>

@@ -1,0 +1,452 @@
+.details-container {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.details-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.details-col-img {
+    flex: 1;
+    min-width: 300px;
+}
+
+.details-col-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.main-img-container {
+    height: 450px;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.main-product-img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.main-img-container:hover .main-product-img {
+    transform: scale(1.05);
+}
+
+.thumbnails {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.thumb-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    opacity: 0.7;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+
+    &:hover {
+        opacity: 1;
+        border-color: #0d6efd;
+    }
+}
+
+.active-thumb {
+    opacity: 1;
+    border-color: #0d6efd;
+    border-width: 2px;
+}
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin-bottom: 1rem;
+    list-style: none;
+    font-size: 0.9rem;
+
+    .breadcrumb-item {
+        & + .breadcrumb-item::before {
+            content: "/";
+            padding: 0 0.5rem;
+            color: #6c757d;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0d6efd;
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        &.active {
+            color: #6c757d;
+        }
+    }
+}
+
+.product-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #212529;
+}
+
+.product-brand {
+    color: #6c757d;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.product-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.35em 0.65em;
+    font-size: 0.75em;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.25rem;
+
+    &-warning {
+        background-color: #ffc107;
+        color: #212529;
+    }
+
+    &-danger {
+        background-color: #dc3545;
+        color: #fff;
+    }
+}
+
+.stock-info {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.price-section {
+    margin-bottom: 1.5rem;
+
+    .price-discount-row {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+    }
+
+    .current-price {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0;
+
+        &.discount {
+            color: #dc3545;
+        }
+    }
+
+    .old-price {
+        text-decoration: line-through;
+        color: #6c757d;
+        font-size: 1.25rem;
+    }
+}
+
+.description-section {
+    border-left: 4px solid #0d6efd;
+    padding-left: 15px;
+    margin-bottom: 1.5rem;
+
+    .section-title {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .description-text {
+        color: #495057;
+        line-height: 1.6;
+    }
+}
+
+.additional-info {
+    border-top: 1px solid #dee2e6;
+    padding-top: 1rem;
+    margin-bottom: 1.5rem;
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+
+        p {
+            margin: 0;
+            color: #212529;
+        }
+    }
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .btn {
+        display: inline-block;
+        font-weight: 400;
+        line-height: 1.5;
+        text-align: center;
+        text-decoration: none;
+        vertical-align: middle;
+        cursor: pointer;
+        user-select: none;
+        border: 1px solid transparent;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        border-radius: 0.25rem;
+        transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+        &-primary {
+            color: #fff;
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            padding: 1rem;
+            font-size: 1.25rem;
+
+            &:hover {
+                background-color: #0b5ed7;
+                border-color: #0a58ca;
+            }
+        }
+
+        &-outline {
+            color: #6c757d;
+            border-color: #6c757d;
+
+            &:hover {
+                color: #fff;
+                background-color: #6c757d;
+                border-color: #6c757d;
+            }
+        }
+    }
+}
+
+.loading-container {
+    text-align: center;
+    margin-top: 5rem;
+
+    .spinner {
+        border: 4px solid rgba(0, 0, 0, 0.1);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border-left-color: #0d6efd;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+    .details-row {
+        flex-direction: column;
+    }
+}
+
+.rating-section {
+    border-left: 4px solid #ffc107;
+    padding-left: 15px;
+    margin-bottom: 1.5rem;
+    margin-top: 1.5rem;
+
+    .section-title {
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #212529;
+    }
+}
+
+.star-rating-input {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .star-icon {
+        font-size: 2rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: #dee2e6;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        i {
+            transition: all 0.2s ease;
+        }
+
+        &.filled {
+            color: #ffc107;
+        }
+    }
+
+    .rating-text {
+        font-weight: 600;
+        color: #212529;
+        margin-left: 0.5rem;
+    }
+
+    .rating-text-placeholder {
+        color: #adb5bd;
+        font-style: italic;
+        margin-left: 0.5rem;
+    }
+}
+
+.btn-submit-rating {
+    display: block;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #0d6efd;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    
+
+    &:disabled {
+        background-color: #d3d3d3;
+        color: #999;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+}
+
+.reviews-section {
+    margin-top: 4rem;
+    border-top: 1px solid #dee2e6;
+    padding-top: 2rem;
+
+    .reviews-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        color: #212529;
+    }
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.review-card {
+    background: #fff;
+    border: 1px solid #f1f3f5;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: transform 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background: #e9ecef;
+    color: #495057;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.user-id {
+    font-weight: 600;
+    color: #212529;
+}
+
+.review-date {
+    font-size: 0.85rem;
+    color: #adb5bd;
+}
+
+.star-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+    color: #ffc107;
+
+    .rating-value {
+        margin-left: 0.5rem;
+        color: #495057;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+}
+
+.review-text {
+    color: #495057;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.no-reviews {
+    text-align: center;
+    padding: 3rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    color: #6c757d;
+}

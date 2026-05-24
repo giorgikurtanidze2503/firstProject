@@ -1,0 +1,100 @@
+<div class="settings-container">
+  <div class="settings-card">
+    <h1 class="settings-title">Account Settings</h1>
+
+    <div class="settings-section">
+      <div class="section-header" (click)="togglePasswordConfirm()">
+        <div class="header-title">
+          <i class="fa-solid fa-lock section-icon"></i>
+          <h3>Change Password</h3>
+        </div>
+        <i
+          class="fa-solid"
+          [class.fa-chevron-down]="!showPasswordConfirm && !showPasswordForm"
+          [class.fa-chevron-up]="showPasswordConfirm || showPasswordForm"
+        ></i>
+      </div>
+      @if (showPasswordConfirm) {
+        <div class="section-content">
+          <p class="confirm-text">Are you sure you want to change password?</p>
+          <div class="confirm-actions">
+            <button class="btn btn-primary" (click)="confirmPasswordChange()">Yes</button>
+            <button class="btn btn-outline" (click)="cancelPasswordChange()">No</button>
+          </div>
+        </div>
+      }
+      @if (showPasswordForm) {
+        <div class="section-content">
+          <form #passwordForm="ngForm" (ngSubmit)="onSubmitPassword()" class="password-form">
+            <div class="form-group">
+              <label for="oldPassword">Old Password</label>
+              <input
+                type="password"
+                id="oldPassword"
+                name="oldPassword"
+                [(ngModel)]="passwordData.oldPassword"
+                #oldPass="ngModel"
+                required
+                placeholder="Enter old password"
+                [class.input-error]="oldPass.invalid && oldPass.touched"
+              />
+              <span class="field-error" *ngIf="oldPass.invalid && oldPass.touched"
+                >This field is required</span
+              >
+            </div>
+            <div class="form-group">
+              <label for="newPassword">New Password</label>
+              <input
+                type="password"
+                id="newPassword"
+                name="newPassword"
+                [(ngModel)]="passwordData.newPassword"
+                #newPass="ngModel"
+                required
+                placeholder="Enter new password"
+                [class.input-error]="newPass.invalid && newPass.touched"
+              />
+              <span class="field-error" *ngIf="newPass.invalid && newPass.touched"
+                >This field is required</span
+              >
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-success" [disabled]="passwordForm.invalid">
+                Submit
+              </button>
+              <button type="button" class="btn btn-outline" (click)="cancelPasswordChange()">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+    </div>
+
+    <div class="settings-section danger-zone">
+      <div class="section-header" (click)="toggleDeleteConfirm()">
+        <div class="header-title">
+          <i class="fa-solid fa-user-slash section-icon"></i>
+          <h3>Delete Account</h3>
+        </div>
+        <i
+          class="fa-solid"
+          [class.fa-chevron-down]="!showDeleteConfirm"
+          [class.fa-chevron-up]="showDeleteConfirm"
+        ></i>
+      </div>
+      @if(showDeleteConfirm) {
+      <div class="section-content">
+        <p class="confirm-text danger">Are you sure you want to delete account?</p>
+        <p class="warning-text">
+          Your account will be removed permanently in future you willnot be able to restore it.
+        </p>
+        <div class="confirm-actions">
+          <button class="btn btn-danger" (click)="confirmDelete()">Yes</button>
+          <button class="btn btn-outline" (click)="toggleDeleteConfirm()">No</button>
+        </div>
+      </div>
+    }
+    </div>
+  </div>
+</div>
